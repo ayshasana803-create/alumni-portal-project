@@ -1,0 +1,2 @@
+{% extends "portal/base.html" %}{% block content %}<section class="box lav"><h1>{% if editing %}Edit{% else %}Add{% endif %} Event</h1>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{{ form.as_p }}<button class="orange">Save Event</button> <a class="btn" href="{% url 'admin_events' %}">Cancel</a></form></section>{% endblock %}

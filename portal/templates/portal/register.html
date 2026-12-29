@@ -1,0 +1,10 @@
+{% extends "portal/base.html" %}{% block content %}
+<section class="box lav register"><h1>{% if editing %}My profile{% else %}Alumni Registration Page{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+<div class="form-grid">
+{% for f in form %}<div class="field" data-name="{{ f.name }}">
+{% if f.name == "employed" %}<fieldset>{{ f.legend_tag }}{{ f }}</fieldset>{% else %}{{ f.label_tag }}{{ f }}{% endif %}
+{{ f.errors }}</div>{% endfor %}
+</div>
+<button class="orange">{% if editing %}Save profile{% else %}Submit Registration{% endif %}</button></form>
+<a class="btn" href="{% if editing %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}">Back</a></section>{% endblock %}

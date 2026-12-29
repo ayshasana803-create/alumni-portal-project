@@ -1,0 +1,11 @@
+{% extends "portal/base.html" %}{% block content %}<a class="btn" href="{% url 'admin_home' %}">← Dashboard</a><h1>Pending Registration</h1>
+{% for v in pending %}{% with p=v.user.profile %}<article class="box yellow"><dl>
+<dt>Name</dt><dd>{{ p.name }}</dd><dt>Reg. No.</dt><dd>{{ v.user.username }}</dd><dt>Course</dt><dd>{{ p.course }}</dd>
+<dt>Dept</dt><dd>{{ p.dept }}</dd><dt>Batch</dt><dd>{{ p.batch }}</dd><dt>DOB</dt><dd>{{ p.dob|date:"d M Y" }}</dd><dt>Email</dt><dd>{{ v.user.email }}</dd>
+<dt>Employment</dt><dd>{% if p.employment.employed %}{{ p.employment.job }}, {{ p.employment.org }}{% else %}{{ p.employment.current_status }}{% endif %}</dd></dl>
+<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ v.pk }}"><button class="mint" name="action" value="accept">Approve</button> <button type="button" class="pink" data-open="r{{ v.pk }}">Reject</button></form>
+<dialog id="r{{ v.pk }}" class="box"><h2>Reject {{ p.name }}?</h2><form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ v.pk }}">
+<label for="t{{ v.pk }}">Reason for Rejection</label><textarea id="t{{ v.pk }}" name="reason" rows="4" required></textarea>
+<button class="pink" name="action" value="reject">Confirm rejection</button> <button type="button" data-close>Cancel</button></form></dialog></article>{% endwith %}
+{% empty %}<p class="box mint">No pending registrations.</p>{% endfor %}
+{% if rejected %}<h2>Rejected</h2>{% for v in rejected %}<div class="box pink"><b>{{ v.user.profile.name }}</b> ({{ v.user.username }})<p>{{ v.rejection_reason|default:"No reason recorded"|linebreaksbr }}</p></div>{% endfor %}{% endif %}{% endblock %}

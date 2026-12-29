@@ -1,0 +1,28 @@
+{% extends "portal/app.html" %}{% block content %}<div class="profile"><h1>Edit Profile</h1>
+<section class="box lav"><h2>Basic Information</h2>
+<div class="form-grid">
+<div><label for="vn">Full Name</label><input id="vn" value="{{ p.name }}" disabled></div>
+<div><label for="vr">Registration Number</label><input id="vr" value="{{ user.student.reg_no|default:user.username }}" disabled></div>
+<div><label for="vc">Course</label><input id="vc" value="{{ p.course }}" disabled></div>
+<div><label for="vd">Department</label><input id="vd" value="{{ p.dept }}" disabled></div>
+<div><label for="vb">Batch</label><input id="vb" value="{{ p.batch }}" disabled></div></div>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}<input type="hidden" name="section" value="basic">
+{% for f in form %}<div class="field" data-name="{{ f.name }}">{% if f.name == "employed" %}<fieldset>{{ f.legend_tag }}{{ f }}</fieldset>{% else %}{{ f.label_tag }}{{ f }}{% endif %}{{ f.errors }}</div>{% endfor %}
+<button class="orange">Save basic information</button></form></section>
+
+<section class="box mint"><h2>Experience</h2>
+{% if experience %}<div class="entry"><b>{{ experience.title }}</b><br>{{ experience.organisation }} · {{ experience.employment_type }}<br>{{ experience.start_date|date:"M Y" }} – {% if experience.is_current %}Present{% else %}{{ experience.end_date|date:"M Y" }}{% endif %}<br>{{ experience.description|linebreaksbr }}<br>
+<button type="button" onclick="document.getElementById('experience-fields').disabled=false; this.hidden=true">Edit</button>
+<form method="post" onsubmit="return confirm('Delete this experience entry?')">{% csrf_token %}<button class="pink" name="section" value="delete_experience">Delete</button></form></div>{% endif %}
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="section" value="experience">
+<fieldset id="experience-fields" {% if experience and not experience_form.is_bound %}disabled{% endif %}>{{ experience_form.as_p }}
+<button class="orange">Save Details</button></fieldset></form></section>
+
+<section class="box sky"><h2>Education</h2>
+{% if education %}<div class="entry"><b>{{ education.level }}: {{ education.course }}</b><br>{{ education.institution }}<br>{{ education.start_year }} – {% if education.is_studying %}Present{% else %}{{ education.end_year }}{% endif %}<br>
+<button type="button" onclick="document.getElementById('education-fields').disabled=false; this.hidden=true">Edit</button>
+<form method="post" onsubmit="return confirm('Delete this education entry?')">{% csrf_token %}<button class="pink" name="section" value="delete_education">Delete</button></form></div>{% endif %}
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="section" value="education">
+<fieldset id="education-fields" {% if education and not education_form.is_bound %}disabled{% endif %}>{{ education_form.as_p }}
+<button class="orange">Save Details</button></fieldset></form></section>
+<a class="btn" href="{% url 'profile' p.pk %}">← Back to Profile</a></div>{% endblock %}

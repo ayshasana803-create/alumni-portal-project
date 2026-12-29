@@ -1,0 +1,14 @@
+{% extends "portal/app.html" %}{% block content %}<h1>Events</h1>
+<div class="events large">{% for e in events %}<button type="button" class="event-card" data-open="event{{ e.pk }}">
+{% if e.photo %}<img src="{{ e.photo.url }}" alt="">{% else %}<span class="nophoto">📅</span>{% endif %}
+<span class="info"><b>{{ e.title }}</b><span>{{ e.date|date:"d M Y" }} · {{ e.time|time:"h:i A" }}{% if e.end_time %} – {{ e.end_time|time:"h:i A" }}{% endif %}</span>{% if e.mode == "offline" %}<span>📍 {{ e.location }}</span>{% endif %}</span></button>
+{% empty %}<p class="box">No upcoming events.</p>{% endfor %}</div>
+{% for e in events %}<dialog id="event{{ e.pk }}" class="event-modal simple"><div class="inner">
+<button type="button" class="close" data-close aria-label="Close">✕</button>
+<span class="avatar">{% if e.host_photo %}<img src="{{ e.host_photo.url }}" alt="">{% else %}👤{% endif %}</span>
+<b>{{ e.host }}</b>
+<p>{{ e.description|linebreaksbr }}</p>
+<form method="post" action="{% url 'register_event' e.pk %}" data-register>{% csrf_token %}
+{% if e.registered %}<button class="mint" disabled>Registered Successfully</button>{% else %}<button class="orange">Register</button>{% endif %}</form>
+<div class="result" role="status">{% if e.registered %}{% if e.url %}<a class="btn sky" href="{{ e.url }}" target="_blank" rel="noopener">Join</a>{% else %}<p>Venue: {{ e.location }}</p>{% endif %}{% endif %}</div>
+</div></dialog>{% endfor %}{% endblock %}

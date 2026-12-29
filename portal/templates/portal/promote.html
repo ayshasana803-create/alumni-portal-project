@@ -1,0 +1,5 @@
+{% extends "portal/base.html" %}{% block content %}<a class="btn" href="{% url 'admin_home' %}">← Dashboard</a>
+<section class="box mint"><h1>Promote Batch to Alumni</h1>
+<form method="post" onsubmit="return confirm('Are you sure you want to promote all students in this batch to Alumni?')">{% csrf_token %}
+<label for="b">Select Batch</label><select id="b" name="batch" required><option value="">Select batch</option>{% for y in batches %}<option>{{ y }}</option>{% endfor %}</select>
+<button class="orange">Promote to Alumni</button></form></section>{% endblock %}

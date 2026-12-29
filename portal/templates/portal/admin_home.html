@@ -1,0 +1,6 @@
+{% extends "portal/base.html" %}{% block content %}<h1>Admin Dashboard</h1>
+<div class="menu"><a class="btn sky" href="{% url 'upload_students' %}">Upload Students</a>
+<a class="btn mint" href="{% url 'promote' %}">Promote Batch to Alumni</a>
+<a class="btn orange" href="{% url 'verification' %}">Pending Registration</a>
+<a class="btn lav" href="{% url 'admin_events' %}">Events</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="pink">Logout</button></form></div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "portal/base.html" %}{% block content %}<a class="btn" href="{% url 'admin_home' %}">← Dashboard</a><h1>Events</h1>
+<p><a class="btn orange" href="{% url 'add_event' %}">+ Add event</a></p>
+{% for e in events %}<article class="box sky"><h2>{{ e.title }}</h2><p>{{ e.date|date:"d M Y" }} · {{ e.time|time:"h:i A" }} · {{ e.get_mode_display }} · For {{ e.get_audience_display }}</p>
+<a class="btn" href="{% url 'edit_event' e.pk %}">Edit</a> <a class="btn mint" href="{% url 'participants' e.pk %}">Participants ({{ e.registrations.count }})</a>
+<form method="post" action="{% url 'delete_event' e.pk %}" onsubmit="return confirm('Delete this event and its registrations?')">{% csrf_token %}<button class="pink">Delete</button></form></article>
+{% empty %}<p class="box">No events yet.</p>{% endfor %}{% endblock %}

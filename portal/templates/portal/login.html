@@ -1,0 +1,7 @@
+{% extends "portal/base.html" %}{% block content %}
+<section class="box yellow"><h1>Login Page</h1><form method="post">{% csrf_token %}
+<label for="u">Username</label><input id="u" name="username" required autocomplete="username">
+<label for="p">Password</label><input id="p" type="password" name="password" required autocomplete="current-password">
+<button class="orange">Login</button></form>
+{% if pending %}<p class="box note warning" role="status">Registration Pending – Your application is waiting for admin verification.</p>
+{% else %}<a class="btn sky" href="{% url 'register' %}">New Alumni Registration</a>{% endif %}</section>{% endblock %}

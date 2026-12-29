@@ -1,0 +1,13 @@
+{% extends "portal/app.html" %}{% block content %}<div class="profile">
+<section class="box hero"><div class="cover"></div><span class="avatar xl">{% if p.picture %}<img src="{{ p.picture.url }}" alt="">{% else %}{{ p.name|first|upper }}{% endif %}</span><h1>{{ p.name }}</h1>
+<p><b>{{ p.course }}</b><br>{{ p.dept }} · Batch {{ p.batch }}<br>{{ p.user.email }}</p>
+{% if p.user == user %}<a class="btn orange" href="{% url 'edit_profile' %}">Edit Profile</a>{% endif %}</section>
+<section class="box mint"><h2>Current Status</h2>{% if p.employment.employed %}<p><b>{{ p.employment.job }}</b><br>{{ p.employment.org }}</p>{% else %}<p>{{ p.employment.current_status }}</p>{% endif %}</section>
+<section class="box lav"><h2>Experience</h2>
+{% for x in p.experiences.all %}<div class="entry"><b>{{ x.title }}</b><br>{{ x.organisation }} · {{ x.employment_type }}<br>
+<small>{{ x.start_date|date:"M Y" }} – {% if x.is_current %}Present{% else %}{{ x.end_date|date:"M Y" }}{% endif %}</small><p>{{ x.description|linebreaksbr }}</p></div>
+{% empty %}<p>No experience added yet.</p>{% endfor %}</section>
+<section class="box sky"><h2>Education</h2><p><b>{{ p.course }}</b><br>{{ p.dept }}<br>Ansar Women's College<br>Batch {{ p.batch }}</p>
+{% for q in p.qualifications.all %}<div class="entry"><b>{{ q.level }}: {{ q.course }}</b><br>{{ q.institution }}<br>
+<small>{{ q.start_year }} – {% if q.is_studying %}Present{% else %}{{ q.end_year }}{% endif %}</small></div>{% endfor %}</section>
+<a class="btn" href="{% url 'dashboard' %}">← Back to Dashboard</a></div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "portal/app.html" %}{% block content %}<h1>Alumni Dashboard</h1>
+<section><h2>{% if q %}Results for “{{ q }}”{% else %}Alumni Profiles{% endif %}</h2>
+<div class="people">{% for p in page %}<a class="box card" href="{% url 'profile' p.pk %}"><span class="avatar">{% if p.picture %}<img src="{{ p.picture.url }}" alt="">{% else %}{{ p.name|first|upper }}{% endif %}</span><b>{{ p.name }}</b></a>
+{% empty %}<p class="box">No alumni match your search.</p>{% endfor %}</div>
+{% if page.has_previous %}<a class="btn" href="?q={{ q|urlencode }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a class="btn" href="?q={{ q|urlencode }}&page={{ page.next_page_number }}">Next</a>{% endif %}</section>{% endblock %}

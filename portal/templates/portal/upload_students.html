@@ -1,0 +1,17 @@
+{% extends "portal/base.html" %}{% block content %}<a class="btn" href="{% url 'admin_home' %}">← Dashboard</a>
+<section class="box sky"><h1>Upload Students</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}
+<label for="f">Choose CSV File</label><input id="f" type="file" name="file" accept=".csv" required>
+<button class="orange">Upload CSV</button></form></section>
+
+<div class="box yellow"><h2>Total students uploaded: {{ students|length }}</h2></div>
+
+{% if errors %}<div class="box pink"><h2>Problems (these rows will not be saved)</h2>{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+{% if rows %}<div class="box scroll"><h2>Preview of this file (not saved yet)</h2>
+<table><tr><th>Reg. No.</th><th>Name</th><th>Course</th><th>Department</th><th>Email</th><th>DOB</th><th>Batch</th></tr>
+{% for r in rows %}<tr><td>{{ r.reg_no }}</td><td>{{ r.name }}</td><td>{{ r.course }}</td><td>{{ r.dept }}</td><td>{{ r.email }}</td><td>{{ r.dob }}</td><td>{{ r.batch }}</td></tr>{% endfor %}</table>
+<form method="post">{% csrf_token %}<button class="mint" name="action" value="confirm">Confirm and save</button></form></div>{% endif %}
+
+<div class="box scroll"><h2>Uploaded students</h2>
+<table><tr><th>Reg. No.</th><th>Name</th><th>Course</th><th>Department</th><th>Email</th><th>DOB</th><th>Batch</th><th>Password Status</th></tr>
+{% for s in students %}<tr {% if not s.is_first_login %}class="done"{% endif %}><td>{{ s.reg_no }}</td><td>{{ s.name }}</td><td>{{ s.course }}</td><td>{{ s.dept }}</td><td>{{ s.user.email }}</td><td>{{ s.dob|date:"d M Y" }}</td><td>{{ s.batch }}</td><td><b>{% if s.is_first_login %}Not changed{% else %}Changed{% endif %}</b></td></tr>
+{% empty %}<tr><td colspan="8">No students uploaded yet.</td></tr>{% endfor %}</table></div>{% endblock %}

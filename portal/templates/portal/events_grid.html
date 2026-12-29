@@ -1,0 +1,12 @@
+<section id="events"><h2>Events</h2><div class="events">
+{% for e in events %}<button type="button" class="event-card" data-open="event{{ e.pk }}">
+{% if e.photo %}<img src="{{ e.photo.url }}" alt="">{% else %}<span class="nophoto">📅</span>{% endif %}
+<span class="info"><b>{{ e.title }}</b><span>{{ e.date|date:"d M Y" }} · {{ e.time|time:"h:i A" }}{% if e.end_time %} – {{ e.end_time|time:"h:i A" }}{% endif %}</span>{% if e.mode == "offline" %}<span>📍 {{ e.location }}</span>{% endif %}</span></button>
+{% empty %}<p class="box">No upcoming events.</p>{% endfor %}</div>
+{% for e in events %}<dialog id="event{{ e.pk }}" class="event-modal"><div class="inner">
+<header><span class="avatar">{{ e.host|first|upper }}</span><div><small>Hosted by</small><br><b>{{ e.host }}</b></div><button type="button" data-close aria-label="Close">✕</button></header>
+<h2>{{ e.title }}</h2><p>{{ e.date|date:"d M Y" }} · {{ e.time|time:"h:i A" }}{% if e.end_time %} – {{ e.end_time|time:"h:i A" }}{% endif %} · {{ e.get_mode_display }}</p>
+<p>{{ e.description|linebreaksbr }}</p>{% if e.photo %}<img src="{{ e.photo.url }}" alt="{{ e.title }}">{% endif %}
+<div class="result" role="status">{% if e.registered %}<p><b>You are already registered.</b></p>{% if e.url %}<p><a class="btn sky" href="{{ e.url }}" target="_blank" rel="noopener">Join</a></p>{% else %}<p>Venue: {{ e.location }}</p>{% endif %}{% endif %}</div>
+{% if not e.registered %}<form method="post" action="{% url 'register_event' e.pk %}" data-register>{% csrf_token %}<button class="orange">Register</button></form>{% endif %}
+</div></dialog>{% endfor %}</section>

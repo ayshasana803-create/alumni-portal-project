@@ -1,0 +1,14 @@
+{% extends "portal/base.html" %}
+{% block body %}<div class="shell">
+<nav class="side"><strong class="brand">Alumni Portal</strong>
+{% if user.profile %}<a href="{% url 'dashboard' %}">Home</a>
+<a href="{% url 'alumni_events' %}">Events</a>
+<a href="{% url 'change_password' %}">Change Password</a>
+{% else %}<a href="{% url 'student_dashboard' %}">Home Page</a>
+<a href="{% url 'student_dashboard' %}#events">Events</a>
+<a href="{% url 'section' 'careers' %}">Career opportunities</a>
+{% endif %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Logout</button></form></nav>
+<div class="main">{% if user.profile %}<header class="top box">
+<form action="{% url 'dashboard' %}" class="search"><input type="search" name="q" value="{{ q }}" placeholder="Search alumni by name" aria-label="Search alumni"><button>Search</button></form>
+<a class="avatar" href="{% url 'profile' user.profile.pk %}" aria-label="My profile">{% if user.profile.picture %}<img src="{{ user.profile.picture.url }}" alt="">{% else %}{{ user.profile.name|first|upper }}{% endif %}</a></header>{% endif %}
+<main>{% include "portal/messages.html" %}{% block content %}{% endblock %}</main></div></div>{% endblock %}
